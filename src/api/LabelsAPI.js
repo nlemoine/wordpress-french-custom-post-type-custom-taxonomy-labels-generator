@@ -1,5 +1,4 @@
 import plural from "rosaenlg-pluralize-fr";
-import LefffWords from "french-words-gender-lefff/dist/words.json";
 import { sprintf } from "sprintf-js";
 import Diacritics from "diacritic";
 
@@ -55,25 +54,66 @@ const capitalize = (s) => {
  * @returns {Object}
  */
 export const getWords = (name) => {
-  const words = name.split(" ");
+  const words = name.trim().split(/\s+/);
   return {
     first: words.shift(),
     rest: words,
   };
 };
 
+// Words after which the rest of the name is a complement and stays singular
+// ("type de contenu" -> "types de contenu").
+const PREPOSITIONS = ["de", "du", "des", "à", "au", "aux", "en", "pour", "sur", "sous", "sans", "avec", "par", "chez", "entre", "contre", "vers"];
+
+// Coordinating conjunctions: kept as is, but pluralization goes on after them
+// ("question et réponse" -> "questions et réponses").
+const CONJUNCTIONS = ["et", "ou"];
+
 /**
- * Get name gender
+ * Pluralize a (possibly compound) name: every word is pluralized
+ * (noun and adjectives, "genre musical" -> "genres musicaux") until a
+ * preposition or an elided word ("maître d’ouvrage") is met.
+ *
+ * @param {String[]} words
+ * @returns {String[]}
+ */
+export const pluralizeWords = (words) => {
+  let complement = false;
+  return words.map((word) => {
+    const lower = word.toLowerCase();
+    if (complement || PREPOSITIONS.includes(lower) || /^[a-z][’']/i.test(word)) {
+      complement = true;
+      return word;
+    }
+    return CONJUNCTIONS.includes(lower) ? word : plural(word);
+  });
+};
+
+// Lefff gender dictionary (~670 KB): loaded on demand, in its own chunk.
+let LefffWords = null;
+let lefffPromise = null;
+
+/**
+ * Load the gender dictionary (once).
+ *
+ * @returns {Promise<void>}
+ */
+export const loadGenderDictionary = () => {
+  lefffPromise ??= import("french-words-gender-lefff/dist/words.json").then((module) => {
+    LefffWords = module.default;
+  });
+  return lefffPromise;
+};
+
+/**
+ * Get name gender. Returns null while the dictionary is not loaded yet.
  *
  * @param {String} name
- * @returns
+ * @returns {String|null}
  */
 export const getGender = (name) => {
-  try {
-    return LefffWords[name.toLowerCase()].toLowerCase();
-  } catch (e) {
-    return null;
-  }
+  const gender = LefffWords?.[name.toLowerCase()];
+  return gender ? gender.toLowerCase() : null;
 };
 
 /**
@@ -84,14 +124,11 @@ export const getGender = (name) => {
  * @returns {String}
  */
 const getLabelName = (name, labelObject, gender = null) => {
-  const words = getWords(name);
-
-  let firstWord = words.first;
-  const firstWordSingular = firstWord;
-  const restWords = words.rest;
+  const singularWords = name.trim().split(/\s+/);
+  const firstWordSingular = singularWords[0];
 
   // Pluralize
-  firstWord = labelObject.hasOwnProperty("plural") && labelObject.plural ? plural(firstWord) : firstWord;
+  const words = labelObject.plural ? pluralizeWords(singularWords) : [...singularWords];
 
   let label = labelObject.label;
   const labelHasGenders = typeof label === "object" && label !== null;
@@ -108,7 +145,7 @@ const getLabelName = (name, labelObject, gender = null) => {
   if (
     labelObject.hasOwnProperty("elision")
     && labelObject.elision.hasOwnProperty('search')
-    && ["a", "e", "i", "o", "u", "y", "h"].includes(Diacritics.clean(firstWord.charAt(0).toLowerCase()))
+    && ["a", "e", "i", "o", "u", "y", "h"].includes(Diacritics.clean(words[0].charAt(0).toLowerCase()))
   ) {
     const search = labelHasGenders ? labelObject.elision.search[gender] : labelObject.elision.search;
     if (search !== "nouvelle") {
@@ -118,10 +155,10 @@ const getLabelName = (name, labelObject, gender = null) => {
   }
 
   if (label.indexOf("%1$s") === 0) {
-    firstWord = capitalize(firstWord);
+    words[0] = capitalize(words[0]);
   }
 
-  return replaceQuotes(sprintf(label, [firstWord, ...restWords].join(" ")));
+  return replaceQuotes(sprintf(label, words.join(" ")));
 };
 
 /**

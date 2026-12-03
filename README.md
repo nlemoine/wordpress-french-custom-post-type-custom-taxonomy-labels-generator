@@ -11,6 +11,7 @@ Sont plus ou moins gérés :
 - le genre via https://github.com/RosaeNLG/rosaenlg/tree/master/packages/french-words-gender-lefff
 - le pluriel via https://github.com/RosaeNLG/rosaenlg/tree/master/packages/rosaenlg-pluralize-fr
 - les élisions
+- les noms composés : tous les mots sont mis au pluriel jusqu'à la première préposition (« genre musical » → « genres musicaux », « type de contenu » → « types de contenu »)
 
 Le français étant une langue avec de nombreuses règles et exceptions 😅, il est possible que le résultat ne soit pas toujours correct à 100%. Ouvrez un ticket si vous tombez un cas non géré.
 
