@@ -19,15 +19,8 @@ const PostTypeLabels = {
   },
   add_new_item: {
     label: {
-      f: "Ajouter une nouvelle %1$s",
-      m: "Ajouter un nouveau %1$s",
-    },
-    elision: {
-      search: {
-        f: "nouvelle",
-        m: "nouveau",
-      },
-      replace: "nouvel",
+      f: "Ajouter une %1$s",
+      m: "Ajouter un %1$s",
     },
   },
   edit_item: {
@@ -103,7 +96,7 @@ const PostTypeLabels = {
     plural: true,
   },
   archives: {
-    label: "Archive des %1$s",
+    label: "Archives des %1$s",
     plural: true,
   },
   attributes: {
@@ -146,16 +139,16 @@ const PostTypeLabels = {
     },
   },
   featured_image: {
-    label: "Image à la une",
+    label: "Image mise en avant",
   },
   set_featured_image: {
-    label: "Utiliser comme image à la une",
+    label: "Définir l’image mise en avant",
   },
   remove_featured_image: {
-    label: "Supprimer l’image à la une",
+    label: "Supprimer l’image mise en avant",
   },
   use_featured_image: {
-    label: "Utiliser comme image à la une",
+    label: "Utiliser comme image mise en avant",
   },
   filter_items_list: {
     label: "Filtrer la liste des %1$s",
@@ -174,8 +167,8 @@ const PostTypeLabels = {
   },
   item_published: {
     label: {
-      f: "%1$s publiée",
-      m: "%1$s publié",
+      f: "%1$s publiée.",
+      m: "%1$s publié.",
     },
   },
   item_published_privately: {
@@ -188,6 +181,12 @@ const PostTypeLabels = {
     label: {
       f: "%1$s reconvertie en brouillon.",
       m: "%1$s reconverti en brouillon.",
+    },
+  },
+  item_trashed: {
+    label: {
+      f: "%1$s mise à la corbeille.",
+      m: "%1$s mis à la corbeille.",
     },
   },
   item_scheduled: {
@@ -218,6 +217,9 @@ const PostTypeLabels = {
     },
     fn: "_x",
     context: "navigation link block description",
+  },
+  template_name: {
+    label: "Élément unique : %1$s",
   },
 };
 

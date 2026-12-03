@@ -41,6 +41,18 @@ const TaxonomyLabels = {
       m: "%1$s parent :",
     },
   },
+  name_field_description: {
+    label: "Le nom est la façon dont il apparaît sur votre site.",
+  },
+  slug_field_description: {
+    label: "Le « slug » est la version du nom normalisée pour les URL. Il ne contient généralement que des lettres, des chiffres et des traits d’union.",
+  },
+  parent_field_description: {
+    label: "Assignez un terme parent pour créer une hiérarchie. Le terme Jazz, par exemple, serait le parent de Bebop et Big Band.",
+  },
+  desc_field_description: {
+    label: "La description n’est pas visible par défaut ; cependant, certains thèmes peuvent l’afficher.",
+  },
   edit_item: {
     label: {
       f: "Modifier la %1$s",
@@ -82,12 +94,8 @@ const TaxonomyLabels = {
   },
   add_new_item: {
     label: {
-      f: "Ajouter une nouvelle %1$s",
-      m: "Ajouter un nouveau %1$s",
-    },
-    elision: {
-      search: ["nouveau", "nouvelle"],
-      replace: "nouvel",
+      f: "Ajouter une %1$s",
+      m: "Ajouter un %1$s",
     },
   },
   new_item_name: {
@@ -170,6 +178,15 @@ const TaxonomyLabels = {
     },
     fn: "_x",
     context: "navigation link block description",
+  },
+  template_name: {
+    label: "Archives de %1$s",
+    elision: {
+      search: "de ",
+      replace: "d’",
+    },
+    fn: "_x",
+    context: "taxonomy template name",
   },
 };
 
